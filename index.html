@@ -87,8 +87,6 @@ td:first-child{font-weight:700;white-space:nowrap}
 .now b{color:var(--red)}
 .mapfig{margin:0;display:flex;flex-direction:column;gap:10px}.earn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#moat{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){#moat{grid-template-columns:repeat(2,minmax(0,1fr))}}.earn .card{padding:26px 28px}.earnv{font-size:clamp(24px,2.6vw,34px);font-weight:800;color:var(--red)}
 @media(max-width:700px){.earn{grid-template-columns:minmax(0,1fr)}}
-.calc{min-width:720px}.calc td{vertical-align:middle;white-space:normal}.calc td:first-child{white-space:normal}.calc input{width:110px;font:inherit;font-weight:600;text-align:right;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.calc input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}.calc td:nth-child(4) input{width:64px}.calc .sum{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;font-size:18px}.calc tr.out td:first-child,.calc tr.once td:first-child{color:var(--mute)}.calc tr.out .sum,.calc tr.once .sum{color:var(--warn)}
-#rgoal{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){#rgoal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .growmap{display:block;width:100%;min-width:760px;height:auto;font-family:inherit}.moneymap{display:block;width:100%;min-width:760px;height:auto;font-family:inherit}
 .gantt{display:grid;grid-template-columns:minmax(260px,2fr) repeat(6,minmax(0,1fr));row-gap:8px;min-width:760px}
 .gantt .mh{font:600 14px 'Pretendard JP',sans-serif;color:var(--mute);padding:0 6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -226,10 +224,6 @@ td:first-child{font-weight:700;white-space:nowrap}
   <div class="no">10</div>
   <h2><span class="ko">매출 계획</span><span class="ja">売上計画</span><span class="tag"><span class="ko">검토안</span><span class="ja">検討案</span></span></h2>
   <div class="scroll"><div class="gantt" id="rgantt"></div></div>
-  <h3><span class="ko">2027 숫자 초안</span><span class="ja">2027 数字の初案</span></h3>
-  <div class="scroll"><table class="calc"><thead><tr><th><span class="ko">항목</span><span class="ja">項目</span></th><th><span class="ko">월 수량</span><span class="ja">月の数量</span></th><th><span class="ko">단가 (엔)</span><span class="ja">単価（円）</span></th><th><span class="ko">시작 월</span><span class="ja">開始月</span></th><th><span class="ko">2027 합계 (만 엔)</span><span class="ja">2027 合計（万円）</span></th></tr></thead><tbody id="calc"></tbody></table></div>
-  <div class="earn" id="rgoal"></div>
-  <p class="note"><span class="ko">모든 숫자는 회의용 가정입니다. 칸을 고치면 합계가 바로 다시 계산됩니다. 매출은 이 계획과 연결된 사업만 넣었습니다(기존 광고 사업 등 제외).</span><span class="ja">数字はすべて会議用の仮定です。欄を直すと合計がすぐに再計算されます。売上はこの計画に関わる事業のみ（既存の広告事業などは除外）。</span></p>
 </div></section>
 
 <section class="slide" id="s9"><div class="wrap">
@@ -329,20 +323,6 @@ G('rgantt',[["매출 항목","売上項目",[
   ["PASS 송객 수수료 — 확인된 방문 × 건당 수수료","PASS送客手数料 — 確認済み来店 × 1件あたり手数料",3,3,""],
   ["입점 · 멤버십 — 통합 포인트제에 혜택을 싣는 비용","出店・メンバーシップ — 統合ポイント制に特典を載せる費用",4,2,""],
   ["광고 · 연간 계약 — 방문 실적을 근거로 영업","広告・年間契約 — 来店実績をもとに営業",5,1,""]]]]);
-const calc=[
-  ["in","짐보관 이용료","荷物預かり利用料","건","件",3000,1500,1],
-  ["in","렌탈 이용료","レンタル利用料","건","件",500,3000,1],
-  ["in","Trip 예약·구매 수수료 (거래 1만 엔 × 10%)","Trip予約・購入手数料（取引1万円 × 10%）","건","件",300,1000,2],
-  ["in","PASS 송객 수수료","PASS送客手数料","방문","来店",1000,300,3],
-  ["in","입점 · 멤버십","出店・メンバーシップ","곳","社",10,50000,4],
-  ["in","광고 · 연간 계약 (월 환산)","広告・年間契約（月換算）","곳","社",5,100000,7]];
-const yen=n=>Math.round(n/10000).toLocaleString('ko-KR');
-const inp=(i,k,v,max)=>`<input type="number" min="${k==2?1:0}"${max?` max="${max}"`:''} value="${v}" data-i="${i}" data-k="${k}" aria-label="${calc[i][1]}">`;
-document.getElementById('calc').innerHTML=calc.map((r,i)=>`<tr class="${r[0]}"><td>${L(r[1],r[2])}</td><td>${inp(i,0,r[5])} ${L(r[3],r[4])}</td><td>${inp(i,1,r[6])}</td><td>${inp(i,2,r[7],12)} ${L('월','月')}</td><td class="sum" id="c${i}"></td></tr>`).join('');
-const recalc=()=>{let rin=0;calc.forEach((r,i)=>{const v=r[5]*r[6]*Math.max(0,13-r[7]);document.getElementById('c'+i).textContent=yen(v);rin+=v});
-  document.getElementById('rgoal').innerHTML=[["2027 매출 합계","2027 売上合計",yen(rin)+' 만 엔',yen(rin)+' 万円'],["참고: 기존 MVC 목표","参考：既存MVCの目標","35억 엔","35億円"]].map(r=>`<div class="card"><p>${L(r[0],r[1])}</p><p class="earnv">${L(r[2],r[3])}</p></div>`).join('')};
-document.getElementById('calc').addEventListener('input',e=>{const t=e.target;if(!t.dataset.i)return;const k=+t.dataset.k,v=Math.max(k==2?1:0,Math.min(k==2?12:1e12,+t.value||0));calc[+t.dataset.i][5+k]=v;recalc()});
-recalc();
 document.getElementById('decide').innerHTML=decide.map(d=>`<li><span>${L(d[0],d[1])}</span></li>`).join('');
 
 const root=document.documentElement,bk=document.getElementById('btn-ko'),bj=document.getElementById('btn-ja');
