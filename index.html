@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLYING JAPAN 2027 방향성</title>
+<meta name="claude:search" content="A ten-slide meeting deck on a company's 2027 direction, with a Korean and Japanese language switch. It covers the core value of removing friction from travel, the order for judging new work, what to do and not do in 2027, revenue lines, a 90-day plan and the decisions for the meeting. White pages in the FLYING JAPAN brand blue with Pretendard JP type, paged with arrow keys.">
+<style>
+/* FLYING JAPAN 디자인 시스템 (flying-japan-design 고객 화면 v8 기준)
+   COLOUR brand #0F4DBF, accent #3182F6, ink #191F28, muted #4E5968, line #E5E8EB, panel #F2F4F6, tint #EFF6FF, warn #A22030
+   TYPE Pretendard JP (KR·JP 공통), radius 12–14px, logo flying-horizontal.svg */
+@font-face{font-family:'Pretendard JP';src:url('fj-2027-assets/PretendardJPVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#ffffff;--ink:#191f28;--mute:#4e5968;--line:#e5e8eb;--panel:#f2f4f6;--tint:#eff6ff;--red:#0f4dbf;--blue:#3182f6;--warn:#a22030}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Pretendard JP',-apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans JP",sans-serif;overflow-x:clip}
+html[lang=ko] .ja,html[lang=ja] .ko{display:none}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font:800 16px/1 'Pretendard JP',sans-serif;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px}.brand img{height:20px;width:auto;display:block}.brand span{font-weight:700;color:var(--mute)}
+.count{margin-left:auto;font:600 15px 'Pretendard JP',sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 15px inherit;font-family:inherit;color:var(--ink);background:none;border:0;border-radius:999px;min-height:38px;padding:0 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.slide{min-height:calc(100svh - 60px);padding:clamp(28px,5vw,72px) max(5vw,16px);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:clamp(18px,2.4vw,32px);scroll-margin-top:60px}
+.wrap{max-width:1240px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:clamp(18px,2.4vw,32px)}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.lead{font-size:clamp(19px,1.8vw,24px);color:var(--mute);max-width:62ch}
+.no{font:800 15px 'Pretendard JP',sans-serif;color:var(--red)}
+.cover{justify-content:center;background:linear-gradient(var(--bg),var(--bg)) padding-box}
+.cover .rail{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--red) 0 55%,var(--blue) 55%);max-width:520px}
+.big{font-size:clamp(34px,5vw,64px);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.big em{font-style:normal;color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.card p{color:var(--mute)}
+.card .v{color:var(--ink);font-size:19px;font-weight:600}
+.metro{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-top:8px}
+.metro::before{content:"";position:absolute;left:10%;right:10%;top:26px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--blue),var(--red))}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.st i{width:46px;height:46px;border-radius:50%;background:var(--bg);border:8px solid var(--ink);display:block}
+.st:last-child i{border-color:var(--red)}
+.st span{font-weight:700;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.step{border:2px solid var(--line);border-radius:14px;padding:24px;display:flex;gap:18px;align-items:flex-start}
+.step .n{flex:none;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 22px 'Pretendard JP',sans-serif}
+.step:nth-child(2) .n{background:var(--blue)}
+.step p{font-size:19px;font-weight:600}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.role{padding:18px 22px;border-left:6px solid var(--blue);background:var(--panel);border-radius:0 12px 12px 0}
+.role:last-child{border-color:var(--red)}
+.role b{display:block;font-size:18px}
+.role p{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:15px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+.dont{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.dont li{padding:8px 14px;border-radius:999px;border:1.5px solid var(--warn);font-size:16px}
+.dont li::before{content:"×";color:var(--warn);font-weight:800;margin-right:8px}
+.formula{font-size:clamp(18px,1.8vw,22px);font-weight:700;padding:18px 22px;border-radius:12px;background:var(--panel);border-left:6px solid var(--red)}
+.formula small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:6px}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative}
+.plan::before{content:"";position:absolute;left:0;right:0;top:22px;height:10px;border-radius:5px;background:var(--blue)}
+.ph{position:relative;padding-right:20px;display:flex;flex-direction:column;gap:10px}
+.ph i{width:44px;height:44px;border-radius:50%;background:var(--bg);border:8px solid var(--blue);display:block}
+.ph:first-child i{border-color:var(--red)}
+.ph p{font-size:20px;font-weight:700}
+.ph b{font:800 22px 'Pretendard JP',sans-serif;white-space:nowrap}
+.note{font-size:15px;color:var(--mute)}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+.decide{counter-reset:d;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;margin:0;list-style:none}
+.decide li{counter-increment:d;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;background:var(--panel);border-radius:12px;font-size:18px;font-weight:600}
+.decide li::before{content:counter(d);flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 17px 'Pretendard JP',sans-serif}
+.order{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:18px}
+.order span.o{padding:8px 14px;border-radius:999px;background:var(--tint);color:var(--red)}
+.order span.o:first-child{background:var(--red);color:#fff}
+.order .ar{color:var(--mute)}
+.now{font-size:16px;padding:14px 18px;border-radius:12px;border:1.5px dashed var(--line)}
+.now b{color:var(--red)}
+.mapfig{margin:0;display:flex;flex-direction:column;gap:10px}.earn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#moat{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){#moat{grid-template-columns:repeat(2,minmax(0,1fr))}}.earn .card{padding:26px 28px}.earnv{font-size:clamp(24px,2.6vw,34px);font-weight:800;color:var(--red)}
+@media(max-width:700px){.earn{grid-template-columns:minmax(0,1fr)}}
+.calc{min-width:720px}.calc td{vertical-align:middle;white-space:normal}.calc td:first-child{white-space:normal}.calc input{width:110px;font:inherit;font-weight:600;text-align:right;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.calc input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}.calc td:nth-child(4) input{width:64px}.calc .sum{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;font-size:18px}.calc tr.out td:first-child,.calc tr.once td:first-child{color:var(--mute)}.calc tr.out .sum,.calc tr.once .sum{color:var(--warn)}
+#rgoal{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){#rgoal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.growmap{display:block;width:100%;min-width:760px;height:auto;font-family:inherit}.moneymap{display:block;width:100%;min-width:760px;height:auto;font-family:inherit}
+.gantt{display:grid;grid-template-columns:minmax(260px,2fr) repeat(6,minmax(0,1fr));row-gap:8px;min-width:760px}
+.gantt .mh{font:600 14px 'Pretendard JP',sans-serif;color:var(--mute);padding:0 6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gantt .lane{grid-column:1/-1;font-size:17px;font-weight:800;color:var(--red);padding-top:16px;border-top:1px solid var(--line);margin-top:6px}
+.gantt .lb small{display:block;font-size:13px;font-weight:500;color:var(--mute);line-height:1.4}
+.gantt .lb{grid-column:1;font-size:15px;font-weight:600;padding:6px 12px 6px 0;align-self:center}
+.gantt .bar{height:30px;border-radius:15px;background:var(--blue);align-self:center;margin:0 4px}
+.gantt .bar.r{background:var(--red)}
+.gantt .bar.g{background:color-mix(in srgb,var(--mute) 45%,transparent)}
+.nav{position:fixed;right:max(2vw,12px);bottom:max(2vw,12px);display:flex;gap:8px;z-index:6}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brand,.count,.lang button{white-space:nowrap}
+.brand,.lang{flex:none}
+@media(max-width:420px){.count{visibility:hidden}}
+@media(max-width:600px){body{font-size:16px}.top{gap:8px}.brand{font-size:14px}.count{font-size:13px}.lang button{padding:0 10px;font-size:14px}.grid2,.steps,.roles,.decide,.grid4{grid-template-columns:minmax(0,1fr)}.metro{grid-template-columns:repeat(5,minmax(0,1fr))}.st span{font-size:14px}.st i{width:34px;height:34px;border-width:6px}.metro::before{top:20px;height:8px}.plan{grid-template-columns:minmax(0,1fr);gap:22px}.plan::before{left:17px;right:auto;top:0;bottom:0;width:8px;height:auto}.ph{padding:0 0 0 0}.ph i{width:42px;height:42px}table{font-size:14px}th,td{padding:10px 6px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-size:16px}.nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="fj-2027-assets/flying-horizontal.svg" alt="FLYING JAPAN"><span>2027</span></div>
+  <div class="count" id="count">1 / 9</div>
+  <div class="lang" role="group" aria-label="언어 / 言語">
+    <button id="btn-ko" type="button" aria-pressed="true">한국어</button>
+    <button id="btn-ja" type="button" aria-pressed="false">日本語</button>
+  </div>
+</header>
+
+<main>
+<section class="slide cover" id="s1"><div class="wrap">
+  <div class="rail"></div>
+  <h1><span class="ko">2027 플라잉재팬 방향성</span><span class="ja">2027年 FLYING JAPANの方向性</span></h1>
+  <p class="big"><span class="ko"><em>여행의 마찰을 없앤다</em></span><span class="ja"><em>旅の摩擦をなくす</em></span></p>
+  <p class="lead"><span class="ko">새 사업은 늘리지 않고, 본질에 맞는 접점만 깊게 만든다.</span><span class="ja">新しい事業は増やさず、本質に合う接点だけを深める。</span></p>
+  <p class="note"><span class="ko">12월 8일 회의 · 검토안</span><span class="ja">12月8日 会議・検討案</span></p>
+</div></section>
+
+<section class="slide" id="s2"><div class="wrap">
+  <div class="no">01</div>
+  <h2><span class="ko">왜 존재하나: 여행의 마찰을 없앤다</span><span class="ja">なぜ存在するのか：旅の摩擦をなくす</span></h2>
+  <p class="big" style="font-size:clamp(26px,3.2vw,40px)"><span class="ko">여행자가 불편을 해결하는 데 시간과 에너지를 쓰지 않고,<br><em>여행을 즐기는 데만 집중하게</em> 한다.</span><span class="ja">旅行者が不便の解決に時間とエネルギーを使わず、<br><em>旅を楽しむことだけに集中できるように</em>する。</span></p>
+  <div class="metro" aria-label="발견 선택 예약 방문 구매">
+    <div class="st"><i></i><span class="ko">발견</span><span class="ja">発見</span></div>
+    <div class="st"><i></i><span class="ko">선택</span><span class="ja">選択</span></div>
+    <div class="st"><i></i><span class="ko">예약</span><span class="ja">予約</span></div>
+    <div class="st"><i></i><span class="ko">방문</span><span class="ja">来店</span></div>
+    <div class="st"><i></i><span class="ko">구매</span><span class="ja">購入</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3><span class="ko">여행자가 얻는 것</span><span class="ja">旅行者が得るもの</span></h3><p class="v"><span class="ko">편리함 · 안심 · 여유 · 즐거움</span><span class="ja">便利さ・安心・ゆとり・楽しさ</span></p></div>
+    <div class="card"><h3><span class="ko">일본 기업이 얻는 것</span><span class="ja">日本企業が得るもの</span></h3><p class="v"><span class="ko">한국인 여행자의 관심을 실제 방문과 구매로 바꾸는 구조</span><span class="ja">韓国人旅行者の関心を、実際の来店と購入につなげる仕組み</span></p></div>
+  </div>
+  <p class="now"><b><span class="ko">그래서 어떻게 (방법)</span><span class="ja">そのためにどうするか（方法）</span></b> <span class="ko">여행자의 실제 행동이 일어나는 온·오프라인 접점을 직접 만들고, 하나로 연결한다.</span><span class="ja">旅行者の実際の行動が生まれるオンライン・オフラインの接点を自ら作り、一つにつなぐ。</span></p>
+</div></section>
+
+<section class="slide" id="s3"><div class="wrap">
+  <div class="no">02</div>
+  <h2><span class="ko">판단 순서: 접점이 먼저, 수익은 다음</span><span class="ja">判断の順番：接点が先、収益は次</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p><span class="ko">이 일이 여행자와의 접점을 늘리거나 더 강하게 만드는가?</span><span class="ja">この事業は、旅行者との接点を増やす、またはより強くするか？</span></p></div>
+    <div class="step"><div class="n">2</div><p><span class="ko">그렇다면, 그 접점을 어떻게 수익으로 연결하는가?</span><span class="ja">そうであれば、その接点をどう収益につなげるか？</span></p></div>
+  </div>
+  <p class="lead"><span class="ko">수익부터 따지지 않습니다. 가치를 먼저 만들고, 그 가치를 수익으로 바꿉니다.</span><span class="ja">最初から利益だけを見ません。先に価値を作り、その価値を収益に変えます。</span></p>
+  <div class="roles">
+    <div class="role"><b><span class="ko">접점을 만든다</span><span class="ja">接点を作る</span></b><p><span class="ko">고객 접점, 서비스, 운영 시스템, 데이터 축적</span><span class="ja">顧客接点・サービス・運営の仕組み・データの蓄積</span></p></div>
+    <div class="role"><b><span class="ko">접점을 수익으로 바꾼다</span><span class="ja">接点を収益に変える</span></b><p><span class="ko">광고, 기업 제휴, 송객, 연간 계약, 지역 사업</span><span class="ja">広告・企業提携・送客・年間契約・地域事業</span></p></div>
+  </div>
+</div></section>
+
+<section class="slide" id="s4"><div class="wrap">
+  <div class="no">03</div>
+  <h2><span class="ko">2027년에 할 것과 하지 않을 것</span><span class="ja">2027年にやること・やらないこと</span></h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th><span class="ko">접점</span><span class="ja">接点</span></th><th><span class="ko">할 일</span><span class="ja">やること</span></th><th><span class="ko">줄어드는 마찰</span><span class="ja">減らす摩擦</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <h3><span class="ko">하지 않을 것</span><span class="ja">やらないこと</span></h3>
+  <ul class="dont" id="dont"></ul>
+</div></section>
+
+<section class="slide" id="s5"><div class="wrap">
+  <div class="no">04</div>
+  <h2><span class="ko">수익: 접점을 네 가지 매출로</span><span class="ja">収益：接点を4つの売上へ</span></h2>
+  <figure class="mapfig"><div class="scroll"><svg class="moneymap" viewBox="0 0 1000 400" role="img" aria-label="여행자는 FLYING에 이용료와 예약 대금을 내고, 일본 기업은 광고·연간 계약·입점 비용을 낸다. FLYING은 파트너에게 방문·구매를 보내고 수수료를 남긴다."><defs><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f4dbf"/></marker><marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4e5968"/></marker></defs><rect x="20" y="40" width="200" height="340" rx="14" fill="#f2f4f6"/><text class="ko" x="120" y="205" font-size="24" font-weight="800" fill="#191f28" text-anchor="middle">여행자</text><text class="ja" x="120" y="205" font-size="24" font-weight="800" fill="#191f28" text-anchor="middle">旅行者</text><text class="ko" x="120" y="232" font-size="14" font-weight="500" fill="#4e5968" text-anchor="middle">한국인 여행자</text><text class="ja" x="120" y="232" font-size="14" font-weight="500" fill="#4e5968" text-anchor="middle">韓国人旅行者</text><rect x="390" y="40" width="220" height="340" rx="14" fill="#eff6ff" stroke="#0f4dbf" stroke-width="2"/><text x="500" y="80" font-size="22" font-weight="800" fill="#0f4dbf" text-anchor="middle">FLYING</text><text class="ko" x="500" y="104" font-size="14" font-weight="700" fill="#0f4dbf" text-anchor="middle">통합 계정 하나로</text><text class="ja" x="500" y="104" font-size="14" font-weight="700" fill="#0f4dbf" text-anchor="middle">統合アカウント1つで</text><rect x="414" y="126" width="172" height="40" rx="10" fill="#ffffff" stroke="#0f4dbf" stroke-opacity=".25"/><text class="ko" x="500" y="152" font-size="15" font-weight="700" fill="#191f28" text-anchor="middle">짐보관</text><text class="ja" x="500" y="152" font-size="15" font-weight="700" fill="#191f28" text-anchor="middle">荷物預かり</text><rect x="414" y="178" width="172" height="40" rx="10" fill="#ffffff" stroke="#0f4dbf" stroke-opacity=".25"/><text class="ko" x="500" y="204" font-size="15" font-weight="700" fill="#191f28" text-anchor="middle">렌탈</text><text class="ja" x="500" y="204" font-size="15" font-weight="700" fill="#191f28" text-anchor="middle">レンタル</text><rect x="414" y="230" width="172" height="40" rx="10" fill="#ffffff" stroke="#0f4dbf" stroke-opacity=".25"/><text class="ko" x="500" y="256" font-size="15" font-weight="700" fill="#191f28" text-anchor="middle">Trip 예약</text><text class="ja" x="500" y="256" font-size="15" font-weight="700" fill="#191f28" text-anchor="middle">Trip予約</text><rect x="414" y="282" width="172" height="40" rx="10" fill="#ffffff" stroke="#0f4dbf" stroke-opacity=".25"/><text class="ko" x="500" y="308" font-size="15" font-weight="700" fill="#191f28" text-anchor="middle">PASS 혜택</text><text class="ja" x="500" y="308" font-size="15" font-weight="700" fill="#191f28" text-anchor="middle">PASS特典</text><rect x="780" y="40" width="200" height="340" rx="14" fill="#f2f4f6"/><text class="ko" x="880" y="205" font-size="24" font-weight="800" fill="#191f28" text-anchor="middle">일본 기업</text><text class="ja" x="880" y="205" font-size="24" font-weight="800" fill="#191f28" text-anchor="middle">日本企業</text><text class="ko" x="880" y="232" font-size="13" font-weight="500" fill="#4e5968" text-anchor="middle">파트너 · 제휴처 · 광고주</text><text class="ja" x="880" y="232" font-size="13" font-weight="500" fill="#4e5968" text-anchor="middle">パートナー・提携先・広告主</text><line x1="226" y1="110" x2="382" y2="110" stroke="#0f4dbf" stroke-width="3" marker-end="url(#mm)"/><text class="ko" x="305" y="100" font-size="15" font-weight="800" fill="#0f4dbf" text-anchor="middle">① 직접 매출</text><text class="ja" x="305" y="100" font-size="15" font-weight="800" fill="#0f4dbf" text-anchor="middle">① 直接売上</text><text class="ko" x="305" y="132" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">짐보관·렌탈 이용료</text><text class="ja" x="305" y="132" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">荷物預かり・レンタルの利用料</text><line x1="226" y1="210" x2="382" y2="210" stroke="#0f4dbf" stroke-width="3" marker-end="url(#mm)"/><text class="ko" x="305" y="200" font-size="15" font-weight="800" fill="#0f4dbf" text-anchor="middle">② 거래 매출</text><text class="ja" x="305" y="200" font-size="15" font-weight="800" fill="#0f4dbf" text-anchor="middle">② 取引売上</text><text class="ko" x="305" y="232" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">Trip 예약 대금 → 수수료</text><text class="ja" x="305" y="232" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">Trip予約代金 → 手数料</text><line x1="382" y1="320" x2="226" y2="320" stroke="#4e5968" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#mg)"/><text class="ko" x="305" y="310" font-size="13" font-weight="700" fill="#4e5968" text-anchor="middle">마찰 없는 여행</text><text class="ja" x="305" y="310" font-size="13" font-weight="700" fill="#4e5968" text-anchor="middle">摩擦のない旅</text><text class="ko" x="305" y="342" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">편리함·안심·혜택</text><text class="ja" x="305" y="342" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">便利さ・安心・特典</text><line x1="616" y1="150" x2="772" y2="150" stroke="#4e5968" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#mg)"/><text class="ko" x="695" y="140" font-size="13" font-weight="700" fill="#4e5968" text-anchor="middle">실제 방문·구매</text><text class="ja" x="695" y="140" font-size="13" font-weight="700" fill="#4e5968" text-anchor="middle">実際の来店・購入</text><text class="ko" x="695" y="172" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">송객 · 대금 정산</text><text class="ja" x="695" y="172" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">送客・代金精算</text><line x1="772" y1="250" x2="618" y2="250" stroke="#0f4dbf" stroke-width="3" marker-end="url(#mm)"/><text class="ko" x="695" y="240" font-size="15" font-weight="800" fill="#0f4dbf" text-anchor="middle">③ 기업 매출</text><text class="ja" x="695" y="240" font-size="15" font-weight="800" fill="#0f4dbf" text-anchor="middle">③ 企業売上</text><text class="ko" x="695" y="272" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">광고 · 연간 계약</text><text class="ja" x="695" y="272" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">広告・年間契約</text><line x1="772" y1="330" x2="618" y2="330" stroke="#0f4dbf" stroke-width="3" marker-end="url(#mm)"/><text class="ko" x="695" y="320" font-size="15" font-weight="800" fill="#0f4dbf" text-anchor="middle">④ 인프라 매출</text><text class="ja" x="695" y="320" font-size="15" font-weight="800" fill="#0f4dbf" text-anchor="middle">④ インフラ売上</text><text class="ko" x="695" y="352" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">입점 · 멤버십</text><text class="ja" x="695" y="352" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">出店・メンバーシップ</text></svg></div><figcaption class="note"><span class="ko">파란 화살표 = FLYING에 들어오는 돈 (①~④) · 점선 = FLYING이 주는 가치. 여행자에게는 마찰 없는 여행을, 일본 기업에게는 실제 방문·구매를 준다.</span><span class="ja">青い矢印 = FLYINGに入るお金（①〜④）・点線 = FLYINGが提供する価値。旅行者には摩擦のない旅を、日本企業には実際の来店・購入を届ける。</span></figcaption></figure>
+  <div class="formula"><span class="ko">회사는 이익을 낸다 — 접점마다 이익이 남는 구조를 만들고, 거래가 늘수록 이익이 커지게 한다.</span><span class="ja">会社は利益を出す — 接点ごとに利益が残る仕組みを作り、取引が増えるほど利益が大きくなるようにする。</span>
+    <small><span class="ko">건당 이익 = 매출(이용료·수수료) − 결제비 − 할인 부담 − CS·현장·환불 처리비 · 수수료율과 목표 이익률은 실험 A·B(2~3월)의 실제 거래로 정함</span><span class="ja">1件あたり利益 = 売上（利用料・手数料）− 決済手数料 − 割引負担 − CS・現場・返金対応費・手数料率と目標利益率は実験A・B（2〜3月）の実際の取引で決める</span></small></div>
+</div></section>
+
+<section class="slide" id="build"><div class="wrap">
+  <div class="no">05</div>
+  <h2><span class="ko">무엇을 만드나</span><span class="ja">何を作るか</span><span class="tag"><span class="ko">검토안</span><span class="ja">検討案</span></span></h2>
+  <figure class="mapfig"><div class="scroll"><svg class="growmap" viewBox="0 0 1020 396" role="img" aria-label="짐보관 간편접수에서 시작해 통합 계정, 마이페이지, Trip 리뉴얼, PASS 리뉴얼, 통합 포인트제, 새 거점으로 한 단계씩 확장하고, 내부 도구가 이를 받친다."><rect x="24" y="250" width="132" height="70" rx="12" fill="#0f4dbf" stroke="#0f4dbf" stroke-width="2"/><text class="ko" x="90.0" y="278" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">짐보관 간편접수</text><text class="ja" x="90.0" y="278" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">荷物預かり簡単受付</text><text class="ko" x="90.0" y="300" font-size="12" font-weight="500" fill="#dbe6ff" text-anchor="middle">12월 · 첫 만남</text><text class="ja" x="90.0" y="300" font-size="12" font-weight="500" fill="#dbe6ff" text-anchor="middle">12月・最初の出会い</text><rect x="164" y="218" width="132" height="102" rx="12" fill="#eff6ff" stroke="#0f4dbf" stroke-width="2"/><text class="ko" x="230.0" y="246" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">통합 계정</text><text class="ja" x="230.0" y="246" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">統合アカウント</text><text class="ko" x="230.0" y="268" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">1~2월 · 하나로</text><text class="ja" x="230.0" y="268" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">1〜2月・1つに</text><rect x="304" y="186" width="132" height="134" rx="12" fill="#eff6ff" stroke="#0f4dbf" stroke-width="2"/><text class="ko" x="370.0" y="214" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">마이페이지</text><text class="ja" x="370.0" y="214" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">マイページ</text><text class="ko" x="370.0" y="236" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">2월 · 한 화면</text><text class="ja" x="370.0" y="236" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">2月・1画面</text><rect x="444" y="154" width="132" height="166" rx="12" fill="#eff6ff" stroke="#0f4dbf" stroke-width="2"/><text class="ko" x="510.0" y="182" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">Trip 리뉴얼</text><text class="ja" x="510.0" y="182" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">Tripリニューアル</text><text class="ko" x="510.0" y="204" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">2~3월 · 첫 수수료</text><text class="ja" x="510.0" y="204" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">2〜3月・初の手数料</text><rect x="584" y="122" width="132" height="198" rx="12" fill="#eff6ff" stroke="#0f4dbf" stroke-width="2"/><text class="ko" x="650.0" y="150" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">PASS 리뉴얼</text><text class="ja" x="650.0" y="150" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">PASSリニューアル</text><text class="ko" x="650.0" y="172" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">3월 · 확실한 특전부터</text><text class="ja" x="650.0" y="172" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">3月・確実な特典から</text><rect x="724" y="90" width="132" height="230" rx="12" fill="#eff6ff" stroke="#0f4dbf" stroke-width="2"/><text class="ko" x="790.0" y="118" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">통합 포인트제</text><text class="ja" x="790.0" y="118" font-size="14" font-weight="800" fill="#191f28" text-anchor="middle">統合ポイント制</text><text class="ko" x="790.0" y="140" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">4~6월 · 다시 오게</text><text class="ja" x="790.0" y="140" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">4〜6月・再訪</text><rect x="864" y="58" width="132" height="262" rx="12" fill="#ffffff" stroke="#4e5968" stroke-width="2" stroke-dasharray="6 5"/><text class="ko" x="930.0" y="86" font-size="14" font-weight="800" fill="#4e5968" text-anchor="middle">새 거점 · 지역</text><text class="ja" x="930.0" y="86" font-size="14" font-weight="800" fill="#4e5968" text-anchor="middle">新拠点・地域</text><text class="ko" x="930.0" y="108" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">검증 뒤 판단</text><text class="ja" x="930.0" y="108" font-size="12" font-weight="500" fill="#4e5968" text-anchor="middle">検証後に判断</text><rect x="24" y="334" width="972" height="50" rx="12" fill="#f2f4f6"/><text class="ko" x="510.0" y="365" font-size="14" font-weight="700" fill="#4e5968" text-anchor="middle">받치는 기반 — 통합 운영 콘솔 · 프로젝트관리(Work) · 통합 에이전트 (적은 인원으로 운영)</text><text class="ja" x="510.0" y="365" font-size="14" font-weight="700" fill="#4e5968" text-anchor="middle">支える基盤 — 統合運営コンソール・プロジェクト管理（Work）・統合エージェント（少人数で運営）</text><defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f4dbf"/></marker></defs><line x1="44" y1="200" x2="764" y2="42" stroke="#0f4dbf" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#ma)"/></svg></div><figcaption class="note"><span class="ko">짐보관에서 만난 여행자가 계단을 오를수록 FLYING 안에서 하는 일이 늘어납니다. 한 단계는 앞 단계가 자리 잡은 뒤에 올립니다.</span><span class="ja">荷物預かりで出会った旅行者が階段を上がるほど、FLYINGの中でできることが増えます。次の段は前の段が定着してから進めます。</span></figcaption></figure>
+  <h3><span class="ko">여행자가 쓰는 것</span><span class="ja">旅行者が使うもの</span></h3>
+  <div class="scroll"><table class="stack"><thead><tr><th><span class="ko">만드는 것</span><span class="ja">作るもの</span></th><th><span class="ko">하는 일 (1차 범위)</span><span class="ja">できること（第1弾の範囲）</span></th><th><span class="ko">상태 · 시기</span><span class="ja">状況・時期</span></th></tr></thead><tbody id="b-cust"></tbody></table></div>
+  <h3><span class="ko">회사 안에서 쓰는 것</span><span class="ja">社内で使うもの</span></h3>
+  <div class="scroll"><table class="stack"><thead><tr><th><span class="ko">만드는 것</span><span class="ja">作るもの</span></th><th><span class="ko">하는 일 (1차 범위)</span><span class="ja">できること（第1弾の範囲）</span></th><th><span class="ko">상태 · 시기</span><span class="ja">状況・時期</span></th></tr></thead><tbody id="b-int"></tbody></table></div>
+</div></section>
+
+<section class="slide" id="money"><div class="wrap">
+  <div class="no">06</div>
+  <h2><span class="ko">만들면 어떻게 돈이 되나</span><span class="ja">作ると、どう収益になるか</span><span class="tag"><span class="ko">검토안</span><span class="ja">検討案</span></span></h2>
+  <div class="earn" id="m-rows"></div>
+</div></section>
+
+<section class="slide" id="vision"><div class="wrap">
+  <div class="no">07</div>
+  <h2><span class="ko">비전</span><span class="ja">ビジョン</span></h2>
+  <p class="big"><span class="ko">일본 여행의 <em>모든 순간</em>에서<br>불편이 사라진다.</span><span class="ja">日本旅行の<em>すべての瞬間</em>から<br>不便がなくなる。</span></p>
+  <p class="lead"><span class="ko">여행자는 즐기는 데만 집중하고, 일본 기업은 여행자를 실제 방문·구매로 만난다.</span><span class="ja">旅行者は楽しむことだけに集中し、日本企業は旅行者と実際の来店・購入で出会う。</span></p>
+  <h3><span class="ko">왜 우리만 할 수 있나</span><span class="ja">なぜ私たちにしかできないか</span></h3>
+  <div class="earn" id="moat"></div>
+  <div class="plan" id="vplan"></div>
+</div></section>
+
+<section class="slide" id="s7"><div class="wrap">
+  <div class="no">08</div>
+  <h2><span class="ko">개발 계획: 어떻게 만들까</span><span class="ja">開発計画：どう作るか</span><span class="tag"><span class="ko">검토안</span><span class="ja">検討案</span></span></h2>
+  <h3><span class="ko">무엇을 만드나</span><span class="ja">何を作るか</span></h3>
+  <div class="earn" id="devlist"></div>
+  <h3><span class="ko">어떻게 만드나</span><span class="ja">どう作るか</span></h3>
+  <div class="earn" id="how"></div>
+  <h3><span class="ko">2027 개발 체제</span><span class="ja">2027 開発体制</span></h3>
+  <div class="earn" id="setup"></div>
+  <p class="note"><span class="ko">비용은 추정치입니다. AI 구독: Claude 프리미엄 시트 + GPT·Gemini 비즈니스급 시트, 1인 월 약 30만 원. 맥 스튜디오 2~3대: 중고 M1 Ultra 128GB 기준, 기존 미사용 맥북을 처분해 일부 충당 — 제품은 조사 후 변경 가능(M5·M6 등 최신 칩 비교 중). 정확한 금액은 공식 가격으로 확인해 갱신합니다.</span><span class="ja">費用は推定です。AIサブスク：Claudeプレミアム席＋GPT・Geminiビジネス級の席、1人月 約3万円。Mac Studio 2〜3台：中古 M1 Ultra 128GB 基準、既存の未使用MacBookを処分して一部充当 — 製品は調査後に変更可能（M5・M6など最新チップと比較中）。正確な金額は公式価格で確認して更新します。</span></p>
+</div></section>
+
+<section class="slide" id="s8"><div class="wrap">
+  <div class="no">09</div>
+  <h2><span class="ko">대략 일정</span><span class="ja">おおよそのスケジュール</span><span class="tag"><span class="ko">검토안</span><span class="ja">検討案</span></span></h2>
+  <div class="scroll"><div class="gantt" id="gantt"></div></div>
+  <p class="note"><span class="ko">진한 파랑 = 꼭 지켜야 할 시점 · 파랑 = 진행 · 회색 = 준비·검토. 짐보관 오픈이 늦어지면 1~3월 항목도 그만큼 밀리고, 각 항목은 앞 단계가 자리 잡은 뒤 시작합니다.</span><span class="ja">濃い青 = 必ず守る時点・青 = 進行・灰色 = 準備・検討。荷物預かりのオープンが遅れると1〜3月の項目もその分ずれ、各項目は前の段階が定着してから始めます。</span></p>
+</div></section>
+
+<section class="slide" id="revplan"><div class="wrap">
+  <div class="no">10</div>
+  <h2><span class="ko">매출 계획</span><span class="ja">売上計画</span><span class="tag"><span class="ko">검토안</span><span class="ja">検討案</span></span></h2>
+  <div class="scroll"><div class="gantt" id="rgantt"></div></div>
+  <h3><span class="ko">2027 숫자 초안</span><span class="ja">2027 数字の初案</span></h3>
+  <div class="scroll"><table class="calc"><thead><tr><th><span class="ko">항목</span><span class="ja">項目</span></th><th><span class="ko">월 수량</span><span class="ja">月の数量</span></th><th><span class="ko">단가 (엔)</span><span class="ja">単価（円）</span></th><th><span class="ko">시작 월</span><span class="ja">開始月</span></th><th><span class="ko">2027 합계 (만 엔)</span><span class="ja">2027 合計（万円）</span></th></tr></thead><tbody id="calc"></tbody></table></div>
+  <div class="earn" id="rgoal"></div>
+  <p class="note"><span class="ko">모든 숫자는 회의용 가정입니다. 칸을 고치면 합계가 바로 다시 계산됩니다. 매출은 이 계획과 연결된 사업만 넣었습니다(기존 광고 사업 등 제외).</span><span class="ja">数字はすべて会議用の仮定です。欄を直すと合計がすぐに再計算されます。売上はこの計画に関わる事業のみ（既存の広告事業などは除外）。</span></p>
+</div></section>
+
+<section class="slide" id="s9"><div class="wrap">
+  <div class="no">11</div>
+  <h2><span class="ko">오늘 정할 것</span><span class="ja">今日決めること</span></h2>
+  <ol class="decide" id="decide"></ol>
+  <p class="note"><span class="ko">근거: 「FLYING JAPAN 사업 가치 정의」(2026년 7월), 12/7 실행 검토안, MVC 12월 개정안</span><span class="ja">根拠：「FLYING JAPAN 事業価値の定義」（2026年7月）、12/7 実行検討案、MVC 12月改訂案</span></p>
+</div></section>
+</main>
+
+<div class="nav"><button id="prev" type="button" aria-label="이전 / 前へ">↑</button><button id="next" type="button" aria-label="다음 / 次へ">↓</button></div>
+
+<script>
+{
+const L=(ko,ja)=>`<span class="ko">${ko}</span><span class="ja">${ja}</span>`;
+const rows=[
+  ["난바 센터 (짐보관)","なんばセンター（荷物預かり）","접수·보관증·회수 안정화. 비회원·카카오 미사용이어도 막힘 없이","受付・預かり証・受け取りを安定化。非会員やカカオ未使用でも止まらない","맡기고 찾을 때의 대기와 혼란","預け・受け取り時の待ち時間と混乱"],
+  ["마이페이지","マイページ","보관증·렌탈·혜택을 한 화면에, ‘다음 행동’ 중심으로","預かり証・レンタル・特典を1画面に、「次の行動」中心で","여러 사이트를 오가는 단절","複数サイトを行き来する分断"],
+  ["Trip","Trip","플라잉이 검증하고 책임질 수 있는 상품만 쉽게 예약","FLYINGが検証し責任を持てる商品だけを簡単に予約","고르기 어렵고 예약이 복잡함","選びにくさと予約の複雑さ"],
+  ["PASS","PASS","제휴처 수보다 실제 여행 동선에서 쓸모 있는 곳","提携先の数より、実際の旅行動線で役立つ場所","좋은 곳을 몰라서 못 가는 문제","良い店を知らずに行けない"],
+  ["렌탈 · 유카타","レンタル・浴衣","수령·반납·촬영까지 여행자 기준으로 단순하게","受け取り・返却・撮影まで旅行者目線でシンプルに","준비와 반납의 부담","準備と返却の負担"]
+];
+document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td>${L(r[0],r[1])}</td><td>${L(r[2],r[3])}</td><td>${L(r[4],r[5])}</td></tr>`).join('');
+const dont=[["관련 없는 사업 추가 (만물상)","関係のない事業を増やす（何でも屋）"],["상품 수를 성장으로 보기","商品数を成長と見なす"],["가격·노출 순위로만 경쟁","価格と露出順位だけで競争"],["방문자·리뷰 수만 늘리고 경험을 놓침","訪問者数・レビュー数だけ増やし体験を見落とす"],["현장을 보지 않고 외부에 맡김","現場を見ずに外部へ任せる"]];
+document.getElementById('dont').innerHTML=dont.map(d=>`<li>${L(d[0],d[1])}</li>`).join('');
+const decide=[
+  ["2027 매출·이익 목표 (기존 MVC 매출 35억 엔 유지 또는 재설정, 목표 이익률)","2027年の売上・利益目標（既存MVCの売上35億円を維持か見直しか、目標利益率）"],
+  ["개발 순서 확정: 짐보관 → 통합 계정 → 마이페이지 → Trip 리뉴얼 → PASS 리뉴얼","開発の順番の確定：荷物預かり → 統合アカウント → マイページ → Tripリニューアル → PASSリニューアル"],
+  ["첫 파트너 상품과 첫 PASS 클라이언트(특전 확실한 곳)","最初のパートナー商品と最初のPASSクライアント（特典が確実な先）"],
+  ["개발 담당 풀타임: 시작일과 맡을 범위","開発担当フルタイム：開始日と担当範囲"],
+  ["개발 환경 예산 승인: AI 구독 프리미엄 시트(1월~), LLM용 맥 스튜디오 2~3대(상반기)","開発環境の予算承認：AIプレミアム席（1月〜）、LLM用Mac Studio 2〜3台（上半期）"],
+  ["2027년 안에 새 거점을 낼지 (예 / 아니오)","2027年中に新拠点を出すか（はい／いいえ）"]];
+const how=[["작게 나눠 만든다","小さく分けて作る","한 번에 한 기능 · 합격 기준 통과해야 완료","1回に1機能・合格基準を満たして完了"],["영업은 멈추지 않는다","営業を止めない","시험은 QA에서 · 반영은 영업 끝난 뒤","テストはQAで・反映は営業終了後"],["AI와 함께 만든다","AIと一緒に作る","기획·검수 → AI 구현 → 리뷰·배포","企画・検収 → AI実装 → レビュー・リリース"]];
+document.getElementById('how').innerHTML=how.map(h=>`<div class="card"><p class="earnv" style="font-size:clamp(20px,2vw,26px)">${L(h[0],h[1])}</p><p>${L(h[2],h[3])}</p></div>`).join('');
+const devlist=[
+  ["짐보관 간편접수","荷物預かり簡単受付","카카오·일반 접수와 보관증 — 12월 마무리","カカオ・一般受付と預かり証 — 12月に仕上げ"],
+  ["통합 계정","統合アカウント","카카오 계정 하나로 Trip·PASS·짐보관·렌탈","カカオアカウント1つでTrip・PASS・荷物預かり・レンタル"],
+  ["마이페이지","マイページ","보관증·렌탈 예약·혜택을 한 화면에","預かり証・レンタル予約・特典を1画面に"],
+  ["Trip 리뉴얼","Tripリニューアル","파트너 상품을 Trip에서 바로 예약·결제","パートナー商品をTripでそのまま予約・決済"],
+  ["PASS 리뉴얼","PASSリニューアル","특전이 확실한 클라이언트 중심으로 새로 구성, 사용은 현장에서 확인·기록","特典が確実なクライアント中心に再構成、利用は現場で確認・記録"],
+  ["통합 포인트제 구축","統合ポイント制の構築","짐보관·렌탈·Trip·PASS 어디서나 쌓고 쓰는 포인트·쿠폰","荷物預かり・レンタル・Trip・PASSのどこでも貯めて使えるポイント・クーポン"],
+  ["통합 운영 콘솔","統合運営コンソール","접수·결제·직원 스케줄·문의를 한곳에서","受付・決済・シフト・問い合わせを一か所で"],
+  ["업무 관리(Work)","業務管理（Work）","LINE 대화에서 할 일·일정을 자동 정리","LINEの会話からタスク・日程を自動整理"],
+  ["통합 에이전트","統合エージェント","문의 답변 초안·업무 보고 자동화","問い合わせ回答の下書き・業務報告の自動化"]];
+document.getElementById('devlist').innerHTML=devlist.map(r=>`<div class="card"><p class="v">${L(r[0],r[1])}</p><p>${L(r[2],r[3])}</p></div>`).join('');
+const setup=[["개발 담당 풀타임","開発担当フルタイム","1월~","1月〜","월 150만 원~","月 約16万円〜"],["AI 구독 프리미엄 시트","AIプレミアム席","1월~","1月〜","월 약 90만 원~ (3명 기준)","月 約10万円〜（3名基準）"],["LLM용 맥 스튜디오 2~3대","LLM用Mac Studio 2〜3台","상반기","上半期","중고 M1 Ultra 128GB × 2~3 · 약 600만~1,200만 원 (제품은 조사 후 변경 가능) · 기존 미사용 맥북 처분","中古 M1 Ultra 128GB × 2〜3・約64万〜130万円（製品は調査後に変更可能）・既存の未使用MacBookは処分"]];
+document.getElementById('setup').innerHTML=setup.map(r=>`<div class="card"><p>${L(r[0],r[1])}</p><p class="earnv">${L(r[2],r[3])}</p><p class="v">${L(r[4],r[5])}</p></div>`).join('');
+const T=r=>`<tr><td>${L(r[0],r[1])}</td><td>${L(r[2],r[3])}</td><td>${L(r[4],r[5])}</td></tr>`;
+const bCust=[
+  ["짐보관 간편접수","荷物預かり簡単受付","카카오 또는 일반 접수 → 보관증 → 찾을 때 확인. 영어·일본어는 일반 접수","カカオまたは一般受付 → 預かり証 → 受け取り時に確認。英語・日本語は一般受付","QA 통과 · 12월 오픈","QA通過・12月オープン"],
+  ["통합 계정","統合アカウント","카카오 계정 하나로 Trip·짐보관·렌탈·PASS를 이용 (지금은 회원이 서비스별로 따로)","カカオアカウント1つでTrip・荷物預かり・レンタル・PASSを利用（現在は会員がサービスごとに別）","1~2월","1〜2月"],
+  ["마이페이지","マイページ","보관증·렌탈 예약·혜택을 한 화면에, ‘다음에 할 일’ 순서로","預かり証・レンタル予約・特典を1画面に、「次にやること」順で","2월","2月"],
+  ["Trip 리뉴얼","Tripリニューアル","파트너 상품을 FLYING 안에서 예약·결제, 성사된 거래의 수수료 정산","パートナー商品をFLYING内で予約・決済、成立した取引の手数料を精算","2~3월","2〜3月"],
+  ["PASS 리뉴얼","PASSリニューアル","특전 제공이 확실한 클라이언트부터 제휴. 혜택 사용을 확인하고 마이페이지에 기록","特典提供が確実なクライアントから提携。特典利用を確認し、マイページに記録","3월~","3月〜"],
+  ["통합 포인트제 구축","統合ポイント制の構築","통합 계정 위에 모든 서비스 공통 포인트·쿠폰 (작업본 보관 중)","統合アカウント上で全サービス共通のポイント・クーポン（作業版を保管中）","계정 통합 뒤 · 4~6월","アカウント統合後・4〜6月"]];
+const bInt=[
+  ["통합 운영 콘솔","統合運営コンソール","짐보관 접수·결제, 직원 스케줄·출퇴근·인수인계, 주문 문의 한곳에서 (AI 추천 답변), 배너 관리","荷物預かりの受付・決済、スタッフのシフト・勤怠・引き継ぎ、注文問い合わせを一か所で（AI推奨回答）、バナー管理","진행 중 · 기존 기능 순차 이관","進行中・既存機能を順次移行"],
+  ["프로젝트관리 (Work)","プロジェクト管理（Work）","LINE 대화를 모아 AI가 프로젝트·일정·할 일을 자동 등록, 사람은 틀린 것만 고침","LINEの会話を集め、AIがプロジェクト・日程・タスクを自動登録。人は誤りだけ直す","1차 배포 대기 · 2차 1~2월","第1弾リリース待ち・第2弾 1〜2月"],
+  ["통합 에이전트","統合エージェント","문의 답변 초안, 매뉴얼 검색, 업무 보고 자동화. LLM 실행용 맥 스튜디오와 연결","問い合わせ回答の下書き、マニュアル検索、業務報告の自動化。LLM実行用Mac Studioと連携","상반기","上半期"]];
+document.getElementById('b-cust').innerHTML=bCust.map(T).join('');
+document.getElementById('b-int').innerHTML=bInt.map(T).join('');
+const mRows=[
+  ["짐보관 · 렌탈","荷物預かり・レンタル","이용료","利用料"],
+  ["Trip 리뉴얼","Tripリニューアル","예약 수수료","予約手数料"],
+  ["PASS 혜택","PASS特典","송객 수수료 · 광고","送客手数料・広告"],
+  ["통합 포인트제","統合ポイント制","입점 · 멤버십","出店・メンバーシップ"],
+  ["통합 계정 · 마이페이지","統合アカウント・マイページ","1인당 매출 ↑","1人あたり売上 ↑"],
+  ["콘솔 · Work · 에이전트","コンソール・Work・エージェント","운영비 ↓","運営費 ↓"]];
+document.getElementById('m-rows').innerHTML=mRows.map(r=>`<div class="card"><p>${L(r[0],r[1])}</p><p class="earnv">${L(r[2],r[3])}</p></div>`).join('');
+const moat=[["현장을 직접 운영","現場を自ら運営","난바 센터에서 여행자를 직접 만난다","なんばセンターで旅行者に直接会う"],["여행 중 실제 행동 데이터","旅行中の実際の行動データ","맡기고·빌리고·방문한 기록 (동의 기반)","預けた・借りた・訪れた記録（同意ベース）"],["여행자와 일본 기업을 함께 연결","旅行者と日本企業を同時につなぐ","관심을 방문·구매로 바꾸고 숫자로 보여준다","関心を来店・購入に変え、数字で示す"],["AI로 적은 인원 운영","AIで少人数運営","작은 거래에서도 이익이 남는다","小さな取引でも利益が残る"]];
+document.getElementById('moat').innerHTML=moat.map(h=>`<div class="card"><p class="v">${L(h[0],h[1])}</p><p>${L(h[2],h[3])}</p></div>`).join('');
+const vplan=[["2027 상반기","2027 上半期","오사카에서 증명","大阪で証明"],["2027 하반기","2027 下半期","남는 구조로 반복","利益が出る形で反復"],["그다음","その先","새 거점 · 지역","新拠点・地域"]];
+document.getElementById('vplan').innerHTML=vplan.map(p=>`<div class="ph"><i></i><b>${L(p[0],p[1])}</b><p>${L(p[2],p[3])}</p></div>`).join('');
+const months=[["12월","12月"],["1월","1月"],["2월","2月"],["3월","3月"],["4–6월","4–6月"],["7–12월","7–12月"]];
+const lanes=[["여행자가 쓰는 것","旅行者が使うもの",[
+  ["짐보관 간편접수 오픈","荷物預かり簡単受付オープン",0,1,"r"],
+  ["통합 계정 — 계정 하나로 모든 서비스","統合アカウント — 1つで全サービス",1,2,""],
+  ["마이페이지 — 보관증·렌탈을 한 화면에","マイページ — 預かり証・レンタルを1画面に",2,1,""],
+  ["Trip 리뉴얼 — 파트너 예약, 첫 수수료","Tripリニューアル — パートナー予約、初の手数料",2,2,""],
+  ["PASS 리뉴얼 — 특전이 확실한 클라이언트부터","PASSリニューアル — 特典が確実なクライアントから",3,2,"r"],
+  ["통합 포인트제 구축 — 다시 오게","統合ポイント制の構築 — 再訪へ",4,1,""],
+  ["PASS 제휴처 확대 — 같은 기준으로","PASS提携先の拡大 — 同じ基準で",5,1,"g"],
+  ["새 거점 · 지역 검토","新拠点・地域の検討",5,1,"g"]]],
+ ["회사 안에서 쓰는 것","社内で使うもの",[
+  ["업무 관리(Work) 1차 오픈","業務管理（Work）第1弾オープン",0,1,""],
+  ["업무 관리 2차 — LINE 대화로 할 일 자동 정리","業務管理 第2弾 — LINEの会話からタスクを自動整理",1,2,""],
+  ["통합 에이전트 — 문의·보고 자동화","統合エージェント — 問い合わせ・報告の自動化",4,1,"g"]]],
+ ["개발 체제","開発体制",[
+  ["개발 담당 풀타임","開発担当フルタイム",1,5,""],
+  ["AI 구독 프리미엄 시트","AIプレミアム席",1,5,""],
+  ["LLM용 맥 스튜디오 2~3대 구축","LLM用Mac Studio 2〜3台導入",1,4,"g"]]]];
+const G=(id,lanes)=>{document.getElementById(id).innerHTML='<div class="mh"></div>'+months.map(m=>`<div class="mh">${L(m[0],m[1])}</div>`).join('')+lanes.map(ln=>`<div class="lane">${L(ln[0],ln[1])}</div>`+ln[2].map(t=>{const[ik,dk='']=t[0].split(' — '),[ij,dj='']=t[1].split(' — ');return `<div class="lb">${L(ik,ij)}${dk?`<small>${L(dk,dj)}</small>`:''}</div><div class="bar ${t[4]}" style="grid-column:${t[2]+2} / span ${t[3]}" title="${ik}"></div>`}).join('')).join('')};
+G('gantt',lanes);
+G('rgantt',[["들어오는 돈","入ってくるお金",[
+  ["짐보관 · 렌탈 이용료 — 이용 건수 × 단가","荷物預かり・レンタル利用料 — 利用件数 × 単価",0,6,"r"],
+  ["파트너 예약 수수료 — 예약 건수 × 수수료","パートナー予約手数料 — 予約件数 × 手数料",2,4,""],
+  ["PASS 송객 수수료 — 확인된 방문 × 건당 수수료","PASS送客手数料 — 確認済み来店 × 1件あたり手数料",3,3,""],
+  ["입점 · 멤버십 — 통합 포인트제에 혜택을 싣는 비용","出店・メンバーシップ — 統合ポイント制に特典を載せる費用",4,2,""],
+  ["광고 · 연간 계약 — 방문 실적을 근거로 영업","広告・年間契約 — 来店実績をもとに営業",5,1,""]]],
+ ["줄어드는 비용","減るコスト",[
+  ["운영비 절감 — 콘솔·Work·에이전트로 CS·관리 시간 ↓","運営費の削減 — コンソール・Work・エージェントでCS・管理時間 ↓",1,5,"g"]]],
+ ["나가는 돈","出ていくお金",[
+  ["개발 담당 풀타임 — 월 150만 원~","開発担当フルタイム — 月 約16万円〜",1,5,"g"],
+  ["AI 구독 프리미엄 시트 — 월 약 90만 원~ (3명)","AIプレミアム席 — 月 約10万円〜（3名）",1,5,"g"],
+  ["LLM용 맥 스튜디오 2~3대 — 중고 M1 Ultra 128GB, 약 600만~1,200만 원 (1회)","LLM用Mac Studio 2〜3台 — 中古 M1 Ultra 128GB、約64万〜130万円（1回）",3,1,"g"]]]]);
+const calc=[
+  ["in","짐보관 이용료","荷物預かり利用料","건","件",3000,1500,1],
+  ["in","렌탈 이용료","レンタル利用料","건","件",500,3000,1],
+  ["in","파트너 예약 수수료 (거래 1만 엔 × 10%)","パートナー予約手数料（取引1万円 × 10%）","건","件",300,1000,2],
+  ["in","PASS 송객 수수료","PASS送客手数料","방문","来店",1000,300,3],
+  ["in","입점 · 멤버십","出店・メンバーシップ","곳","社",10,50000,4],
+  ["in","광고 · 연간 계약 (월 환산)","広告・年間契約（月換算）","곳","社",5,100000,7],
+  ["out","개발 담당 풀타임","開発担当フルタイム","명","名",1,160000,1],
+  ["out","AI 구독 프리미엄 시트","AIプレミアム席","명","名",3,33000,1],
+  ["once","LLM용 맥 스튜디오 (1회)","LLM用Mac Studio（1回）","대","台",3,370000,3]];
+const yen=n=>Math.round(n/10000).toLocaleString('ko-KR');
+const inp=(i,k,v,max)=>`<input type="number" min="${k==2?1:0}"${max?` max="${max}"`:''} value="${v}" data-i="${i}" data-k="${k}" aria-label="${calc[i][1]}">`;
+document.getElementById('calc').innerHTML=calc.map((r,i)=>`<tr class="${r[0]}"><td>${L(r[1],r[2])}</td><td>${inp(i,0,r[5])} ${L(r[3],r[4])}</td><td>${inp(i,1,r[6])}</td><td>${inp(i,2,r[7],12)} ${L('월','月')}</td><td class="sum" id="c${i}"></td></tr>`).join('');
+const recalc=()=>{let rin=0,rout=0;calc.forEach((r,i)=>{const v=r[0]==='once'?r[5]*r[6]:r[5]*r[6]*Math.max(0,13-r[7]);document.getElementById('c'+i).textContent=(r[0]==='in'?'':'−')+yen(v);r[0]==='in'?rin+=v:rout+=v});
+  document.getElementById('rgoal').innerHTML=[["2027 매출 합계","2027 売上合計",yen(rin)+' 만 엔',yen(rin)+' 万円'],["새로 드는 비용","新たにかかる費用",yen(rout)+' 만 엔',yen(rout)+' 万円'],["차이 (매출 − 새 비용)","差額（売上 − 新費用）",yen(rin-rout)+' 만 엔',yen(rin-rout)+' 万円'],["참고: 기존 MVC 목표","参考：既存MVCの目標","35억 엔","35億円"]].map(r=>`<div class="card"><p>${L(r[0],r[1])}</p><p class="earnv">${L(r[2],r[3])}</p></div>`).join('')};
+document.getElementById('calc').addEventListener('input',e=>{const t=e.target;if(!t.dataset.i)return;const k=+t.dataset.k,v=Math.max(k==2?1:0,Math.min(k==2?12:1e12,+t.value||0));calc[+t.dataset.i][5+k]=v;recalc()});
+recalc();
+document.getElementById('decide').innerHTML=decide.map(d=>`<li><span>${L(d[0],d[1])}</span></li>`).join('');
+
+const root=document.documentElement,bk=document.getElementById('btn-ko'),bj=document.getElementById('btn-ja');
+const setLang=l=>{root.lang=l;bk.setAttribute('aria-pressed',l==='ko');bj.setAttribute('aria-pressed',l==='ja');document.title=l==='ja'?'FLYING JAPAN 2027 方向性':'FLYING JAPAN 2027 방향성';try{localStorage.setItem('fj2027-lang',l)}catch(e){}};
+bk.addEventListener('click',()=>setLang('ko'));bj.addEventListener('click',()=>setLang('ja'));
+let saved=null;try{saved=localStorage.getItem('fj2027-lang')}catch(e){}
+if(saved==='ja')setLang('ja');
+
+const slides=[...document.querySelectorAll('.slide')],count=document.getElementById('count');
+let cur=0;
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cur=slides.indexOf(e.target);count.textContent=`${cur+1} / ${slides.length}`}},{rootMargin:'-45% 0px -45% 0px'});
+slides.forEach(s=>io.observe(s));
+const go=d=>{const i=Math.max(0,Math.min(slides.length-1,cur+d));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+}
+</script>
+</body>
+</html>
